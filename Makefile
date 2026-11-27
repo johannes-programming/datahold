@@ -120,8 +120,8 @@ test: dist make-datahold out
 	conda run -n py311 pip install "mypy<3,>=2.4";
 	conda run -n py311 python -m mypy --strict make > dist/out/mypy_make_out.txt 2> dist/out/mypy_make_err.txt || true;
 	conda run -n base python make/env.py test_datahold_tests --python=3.11 --recreate >/dev/null;
-	conda run -n test_datahold_tests pip install dist/*.tar.gz >/dev/null;
-	conda run -n test_datahold_tests python run_tests.py > dist/out/tests_out.txt 2> dist/out/tests_err.txt || true;
+	conda run -n tests-datahold pip install dist/*.tar.gz >/dev/null;
+	conda run -n tests-datahold python run_tests.py > dist/out/tests-out.txt 2> dist/out/tests-err.txt || true;
 	zip -r dist/out.zip dist/out;
 
 toml-sorted: make-datahold
