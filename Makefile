@@ -113,7 +113,7 @@ test: dist make-datahold out
 	conda run -n make-datahold python -m style_checker -- "**/*.py" > dist/out/style-out.txt 2> dist/out/style-err.txt || true;
 	conda run -n base python make/env.py --python=3.11 --recreate -- mypy-datahold >/dev/null;
 	conda run -n mypy-datahold pip install dist/*.tar.gz >/dev/null;
-	conda run -n test_datahold_mypy python run_introspection.py > dist/out/introspection_out.txt 2> dist/out/introspection_err.txt || true;
+	conda run -n mypy-datahold python run_introspection.py > dist/out/introspection-out.txt 2> dist/out/introspection-err.txt || true;
 	conda run -n test_datahold_mypy pip install "mypy<3,>=2.4" >/dev/null;
 	conda run -n test_datahold_mypy python -m mypy --exclude build --exclude dist --exclude make --strict . > dist/out/mypy_dir_out.txt 2> dist/out/mypy_dir_err.txt || true;
 	conda run -n test_datahold_mypy python -m mypy --strict -p datahold > dist/out/mypy_pkg_out.txt 2> dist/out/mypy_pkg_err.txt || true;
