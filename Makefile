@@ -117,7 +117,7 @@ test: dist make-datahold out
 	conda run -n test_datahold_mypy pip install "mypy<3,>=2.4" >/dev/null;
 	conda run -n test_datahold_mypy python -m mypy --exclude build --exclude dist --exclude make --strict . > dist/out/mypy_dir_out.txt 2> dist/out/mypy_dir_err.txt || true;
 	conda run -n test_datahold_mypy python -m mypy --strict -p datahold > dist/out/mypy_pkg_out.txt 2> dist/out/mypy_pkg_err.txt || true;
-	conda run -n py311 pip install "mypy<3,>=2.4";
+	conda run -n make-datahold pip install "mypy<3,>=2.4" >/dev/null;
 	conda run -n py311 python -m mypy --strict make > dist/out/mypy_make_out.txt 2> dist/out/mypy_make_err.txt || true;
 	conda run -n base python make/env.py --python=3.11 --recreate tests-datahold >/dev/null;
 	conda run -n tests-datahold pip install dist/*.tar.gz >/dev/null;
